@@ -1,5 +1,7 @@
 # FlySky i6X Digital Control via Trainer Port
 
+> Let a computer fly the drone through a normal RC transmitter, with no hardware modification.
+
 This project demonstrates how to digitally control the FlySky FS-i6X RC transmitter using an Arduino or Raspberry Pi. By leveraging the transmitter’s Trainer Port, Pulse Position Modulation (PPM) signals can be injected to simulate joystick input programmatically. This allows for seamless control over all six channels (Roll, Pitch, Throttle, Yaw, and two auxiliary channels), opening up possibilities for advanced drone experiments, autonomous testing, and integration with computer vision or AI models.
 
 <p align="center">
@@ -7,7 +9,29 @@ This project demonstrates how to digitally control the FlySky FS-i6X RC transmit
   <br/><i>One PPM frame as produced by <code>main.c</code> with its default channel values: each channel's width (1000 to 2000 µs) sets the stick position</i>
 </p>
 
-## How it works
+**Contents:** [At a glance](#at-a-glance) · [Technical overview](#technical-overview) · [In depth](#in-depth)
+
+---
+
+## At a glance
+
+**What it is.** An Arduino sketch and Python script that generate a PPM signal and inject it into the trainer port of a FlySky FS-i6X transmitter, so a computer can control all six channels as if a pilot were moving the sticks.
+
+**Why it matters.** It allows computer-vision or AI code to fly a drone through the existing radio link, and makes test flights repeatable, without opening up the transmitter.
+
+**Highlights**
+
+- PPM frames of 20 ms with 6 channels and 400 microsecond separator pulses
+- Keyboard control over serial from a PC or Raspberry Pi
+- Full write-up on Medium
+
+**Stack:** Arduino (C), Python, pyserial
+
+---
+
+## Technical overview
+
+### How it works
 
 ```mermaid
 flowchart LR
@@ -18,7 +42,7 @@ flowchart LR
     RX --> FC[Flight controller]
 ```
 
-## Key Features
+### Key Features
 
 - Digital control of FlySky i6X without modifying internal hardware  
 - PPM signal generation using Arduino or Raspberry Pi  
@@ -27,13 +51,19 @@ flowchart LR
 - Non-invasive method using standard Trainer Port input  
 - Code examples for both Arduino and Python (Raspberry Pi)
 
-## Applications
+---
+
+## In depth
+
+### Applications
 
 - Autonomous or AI-based drone navigation and testing  
 - Keyboard or GUI-based manual drone control  
 - Hardware-in-the-loop (HIL) simulation and prototyping  
 - Interfacing with computer vision pipelines (e.g., object tracking, gesture control)  
 - Safer and more repeatable test flights in controlled environments
+
+---
 
 ## Additional Resources
 
